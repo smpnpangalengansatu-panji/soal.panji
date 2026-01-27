@@ -279,6 +279,7 @@ elif st.session_state.page == 4:
                             f"- SULIT/HOTS (C5-C6): {p_sulit}%\n"
                             f"{prompt_visual}\n\n"
                             f"ATURAN KHUSUS JENJANG {jenjang}:\n"
+                            f"- jumlah opsi pilihan jawaban untuk tiap {jenjang} berbeda, jika {jenjang} =  SD atau SMP maka jumlah opsi jawabannya sebanyak 4 (a,b,c,d), sedangkan jika {jenjang} = SMA atau SMK jumlah opsi jawabannya sebanyak 5 (a,b,c,d,e).\n"
                             f"- Gunakan bahasa yang sesuai untuk tingkat usia siswa {jenjang}.\n"
                             f"- Tiap nomor soal WAJIB mencantumkan Level Kognitif Bloom dan Kesulitan di awal soal. "
                             f"Contoh: '1. [C2 - Mudah] Apa yang dimaksud dengan...'\n"
@@ -351,3 +352,4 @@ elif st.session_state.page == 5:
         doc_kisi = create_formatted_docx(st.session_state.kisikisi_result, f"Kisi-kisi {st.session_state.data.get('mapel')} - BSKAP 046/2025")
         buf_kisi = BytesIO(); doc_kisi.save(buf_kisi); buf_kisi.seek(0)
         st.download_button("📥 Download Kisi-kisi (.docx)", data=buf_kisi.getvalue(), file_name=f"Kisi_Kisi_{st.session_state.data.get('mapel')}_BSKAP2025.docx", use_container_width=True)
+
